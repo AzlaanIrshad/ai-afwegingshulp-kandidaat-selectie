@@ -43,9 +43,6 @@ CATEGORIES = [
     dict(key="groot", title="Groot", blurb="Grote modellen met de hoogste kwaliteit en het hoogste verbruik."),
 ]
 
-MELDING_BATCH = "Alle metingen in de dummy benchmark zijn gedaan met batch size 1."
-
-
 # ---------------------------------------------------------------------------
 # Benchmarkdata
 # ---------------------------------------------------------------------------
@@ -528,10 +525,11 @@ def render_scenario() -> Scenario:
 
 def render_input_notes(result: dict) -> None:
     """Meldingen over de invoer, direct onder het scenario (bijvoorbeeld een niet-gemeten inputlengte)."""
-    notes = [*result["waarschuwingen"], MELDING_BATCH]
+    notes = result["waarschuwingen"]
+    if not notes:
+        return
     items = "".join(f"<li>{escape(note)}</li>" for note in notes)
     st.html(f'<div class="input-notes" role="note"><span aria-hidden="true">ⓘ</span><ul>{items}</ul></div>')
-
 
 # ---------------------------------------------------------------------------
 # Advies: kandidaat-categorie

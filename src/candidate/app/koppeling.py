@@ -32,10 +32,6 @@ HARDWARE_KOPPELING = {
 # model verwacht min_macro_f1 als fractie.
 PROCENT = 100
 
-# De benchmark is alleen op batch size 1 gemeten.
-MELDING_BATCH = "De categorie gaat uit van batch size 1, ook als je hierboven een andere batch size kiest."
-
-
 def naar_scenario(hardware, tokens, kwaliteit, max_latency_ms, documenten, budget_kwh):
     """Zet de waarden uit de app om naar een scenario. Onbekende hardware wordt None."""
     return predict_candidate.maak_scenario(SimpleNamespace(

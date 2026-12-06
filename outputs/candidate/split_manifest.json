@@ -1,0 +1,139 @@
+{
+  "is_dummy": true,
+  "scenarios_csv": {
+    "bestand": "scenarios.csv",
+    "sha256": "af839158e89f016ca87cf5a3f9d4a3d9be1d9f0d48ee9c029298cbada4441d3d",
+    "aantal_scenarios": 2000
+  },
+  "benchmark_csv": {
+    "bestand": "dummy_benchmark.csv",
+    "sha256": "1437d9045adef258dfceab01b29843c781d8c797093ffd572c2dbbbcbf952452"
+  },
+  "features": [
+    "input_length_tokens",
+    "min_macro_f1",
+    "max_latency_ms_per_doc",
+    "monthly_volume",
+    "max_energy_kwh_per_month",
+    "hardware",
+    "has_energy_budget"
+  ],
+  "label_kolom": "label",
+  "groep_kolom": "family_id",
+  "test_families": [
+    "rtx3080__64",
+    "rtx3080__96",
+    "ryzen5_3600x__64",
+    "ryzen5_3600x__96"
+  ],
+  "split": {
+    "methode": "GroupShuffleSplit, met input_length_tokens als groep",
+    "seed": 42,
+    "aantal_testlengtes": 2,
+    "regel": "randen uitgesloten: de kortste en de langste inputlengte gaan nooit naar de test"
+  },
+  "cv_folds": [
+    {
+      "fold": 0,
+      "input_length_tokens": 32,
+      "families": [
+        "rtx3080__32",
+        "ryzen5_3600x__32"
+      ],
+      "aantal_scenarios": 258,
+      "labelverdeling": {
+        "compact": 85,
+        "medium": 73,
+        "groot": 63,
+        "geen": 37
+      }
+    },
+    {
+      "fold": 1,
+      "input_length_tokens": 128,
+      "families": [
+        "rtx3080__128",
+        "ryzen5_3600x__128"
+      ],
+      "aantal_scenarios": 242,
+      "labelverdeling": {
+        "compact": 56,
+        "medium": 55,
+        "groot": 45,
+        "geen": 86
+      }
+    },
+    {
+      "fold": 2,
+      "input_length_tokens": 192,
+      "families": [
+        "rtx3080__192",
+        "ryzen5_3600x__192"
+      ],
+      "aantal_scenarios": 250,
+      "labelverdeling": {
+        "compact": 66,
+        "medium": 58,
+        "groot": 22,
+        "geen": 104
+      }
+    },
+    {
+      "fold": 3,
+      "input_length_tokens": 256,
+      "families": [
+        "rtx3080__256",
+        "ryzen5_3600x__256"
+      ],
+      "aantal_scenarios": 247,
+      "labelverdeling": {
+        "compact": 63,
+        "medium": 34,
+        "groot": 34,
+        "geen": 116
+      }
+    },
+    {
+      "fold": 4,
+      "input_length_tokens": 384,
+      "families": [
+        "rtx3080__384",
+        "ryzen5_3600x__384"
+      ],
+      "aantal_scenarios": 247,
+      "labelverdeling": {
+        "compact": 50,
+        "medium": 32,
+        "groot": 28,
+        "geen": 137
+      }
+    },
+    {
+      "fold": 5,
+      "input_length_tokens": 512,
+      "families": [
+        "rtx3080__512",
+        "ryzen5_3600x__512"
+      ],
+      "aantal_scenarios": 248,
+      "labelverdeling": {
+        "compact": 40,
+        "medium": 40,
+        "groot": 26,
+        "geen": 142
+      }
+    }
+  ],
+  "aantallen": {
+    "train": 1492,
+    "test": 508
+  },
+  "labelverdeling": {
+    "train": {
+      "compact": 360,
+      "medium": 292,
+      "groot": 218,
+      "geen": 622
+    }
+  }
+}

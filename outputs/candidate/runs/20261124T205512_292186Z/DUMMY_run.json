@@ -1,0 +1,152 @@
+{
+  "timestamp": "2026-11-24T20:55:12.292186+00:00",
+  "seed": 42,
+  "n": 2000,
+  "cli_argumenten": {
+    "output_dir": "C:\\Users\\azaan\\Desktop\\azlaan\\Portfolio\\kandidaat-selectie\\outputs\\candidate",
+    "regenerate": true,
+    "force": false,
+    "seed": 42,
+    "n": 2000,
+    "max_violation_rate": 0.05,
+    "open_test": false
+  },
+  "sha256": {
+    "benchmark": "1437d9045adef258dfceab01b29843c781d8c797093ffd572c2dbbbcbf952452",
+    "scenarios": "af839158e89f016ca87cf5a3f9d4a3d9be1d9f0d48ee9c029298cbada4441d3d",
+    "manifest": "7c9984ac0f2523965d62007a50f97991d8d0e84679f515c036c79cc66690b885"
+  },
+  "git_commit": null,
+  "features": [
+    "input_length_tokens",
+    "min_macro_f1",
+    "max_latency_ms_per_doc",
+    "monthly_volume",
+    "max_energy_kwh_per_month",
+    "hardware",
+    "has_energy_budget"
+  ],
+  "instellingen_per_kandidaat": {
+    "Baseline": {
+      "drempels": "mediaan per hardware en categorie"
+    },
+    "Opzoekregel": {
+      "lengte": "dichtstbijzijnde gemeten lengte, bij gelijke afstand de langere"
+    },
+    "Conservatieve opzoekregel (variant b)": {
+      "lengte": "dichtstbijzijnde kortere en langere lengte moeten allebei voldoen"
+    },
+    "Logistische regressie": {
+      "features": {
+        "budget_groot": true,
+        "log10": true,
+        "budget_per_doc": true,
+        "latency_per_token": true,
+        "cpu_interacties": true
+      },
+      "params": {
+        "C": 10,
+        "max_iter": 1000
+      }
+    },
+    "Beslisboom": {
+      "features": {
+        "budget_per_doc": true,
+        "latency_per_token": true
+      },
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 1
+      }
+    },
+    "HistGradientBoosting": {
+      "features": {
+        "budget_per_doc": true,
+        "latency_per_token": true
+      },
+      "params": {
+        "max_depth": 8,
+        "min_samples_leaf": 5,
+        "learning_rate": 0.1,
+        "max_iter": 200
+      }
+    },
+    "Ja/nee HGB monotoon, t=0.5": {
+      "features": {
+        "budget_per_doc": true,
+        "latency_per_token": true
+      },
+      "params": {
+        "max_depth": 8,
+        "min_samples_leaf": 5,
+        "learning_rate": 0.1,
+        "max_iter": 200
+      },
+      "t": 0.5
+    },
+    "Ja/nee HGB monotoon, t=0.6": {
+      "features": {
+        "budget_per_doc": true,
+        "latency_per_token": true
+      },
+      "params": {
+        "max_depth": 8,
+        "min_samples_leaf": 5,
+        "learning_rate": 0.1,
+        "max_iter": 200
+      },
+      "t": 0.6
+    },
+    "Ja/nee HGB monotoon, t=0.7": {
+      "features": {
+        "budget_per_doc": true,
+        "latency_per_token": true
+      },
+      "params": {
+        "max_depth": 8,
+        "min_samples_leaf": 5,
+        "learning_rate": 0.1,
+        "max_iter": 200
+      },
+      "t": 0.7
+    },
+    "Ja/nee HGB monotoon, t=0.8": {
+      "features": {
+        "budget_per_doc": true,
+        "latency_per_token": true
+      },
+      "params": {
+        "max_depth": 8,
+        "min_samples_leaf": 5,
+        "learning_rate": 0.1,
+        "max_iter": 200
+      },
+      "t": 0.8
+    },
+    "Ja/nee HGB monotoon, t=0.9": {
+      "features": {
+        "budget_per_doc": true,
+        "latency_per_token": true
+      },
+      "params": {
+        "max_depth": 8,
+        "min_samples_leaf": 5,
+        "learning_rate": 0.1,
+        "max_iter": 200
+      },
+      "t": 0.9
+    }
+  },
+  "max_violation_rate": 0.05,
+  "gekozen_kandidaat": "Ja/nee HGB monotoon, t=0.7",
+  "reden": "4 van 11 kandidaten halen de grens van 5,0% violation rate op de middelste folds. Daarvan heeft Ja/nee HGB monotoon, t=0.7 de hoogste macro-F1 (0,936, violation rate 4,8%). Geen eenvoudiger kandidaat zit hoogstens 0,01 macro-F1 lager.",
+  "waarschuwing": null,
+  "test_opened": false,
+  "test_opened_at": null,
+  "versies": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "sklearn": "1.9.1"
+  },
+  "is_dummy": true
+}
